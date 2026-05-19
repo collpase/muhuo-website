@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>木火｜沉香與檀香選品</title>
+  <meta name="description" content="木火沉香、檀香、臥香、環香與各式香品選物，沉檀雅韻繞心間，一縷清芬滿室安。" />
+  <style>
+    :root {
+      --ink: #1e211d;
+      --muted: #6e675d;
+      --paper: #f5f0e6;
+      --paper-soft: #fbf8f1;
+      --tea: #b88447;
+      --tea-dark: #7c5632;
+      --seal: #b42b25;
+      --indigo: #152339;
+      --gold: #d8bd73;
+      --line: rgba(30, 33, 29, 0.12);
+      --shadow: 0 24px 70px rgba(25, 23, 18, 0.16);
+      --radius: 8px;
+      --font-main: "Noto Serif TC", "Songti TC", "PMingLiU", "Microsoft JhengHei", serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(216, 189, 115, 0.18), transparent 30rem),
+        linear-gradient(180deg, #fbf8f1 0%, #efe6d6 100%);
+      font-family: var(--font-main);
+      letter-spacing: 0;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .site-shell {
+      overflow: hidden;
+    }
+
+    .nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 18px clamp(20px, 5vw, 68px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(251, 248, 241, 0.82);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 1px solid rgba(180, 43, 37, 0.48);
+      border-radius: 50%;
+      color: var(--seal);
+      font-size: 1.25rem;
+      background: rgba(255, 255, 255, 0.46);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 3vw, 34px);
+      font-size: 0.95rem;
+      color: rgba(30, 33, 29, 0.78);
+    }
+
+    .nav-cta,
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-family: var(--font-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+
+    .nav-cta,
+    .button.primary {
+      color: #fffaf0;
+      background: var(--ink);
+      box-shadow: 0 14px 28px rgba(30, 33, 29, 0.16);
+    }
+
+    .button.secondary {
+      border-color: rgba(30, 33, 29, 0.22);
+      background: rgba(255, 255, 255, 0.44);
+    }
+
+    .nav-cta:hover,
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(320px, 1.05fr);
+      align-items: center;
+      gap: clamp(28px, 5vw, 72px);
+      padding: 130px clamp(20px, 5vw, 72px) 72px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(251, 248, 241, 0.96) 0%, rgba(251, 248, 241, 0.78) 42%, rgba(251, 248, 241, 0.18) 100%),
+        url("1778012708904.jpg") center/cover no-repeat;
+      opacity: 0.42;
+      z-index: -2;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -14vw;
+      bottom: -24vw;
+      width: 58vw;
+      height: 58vw;
+      border-radius: 50%;
+      background: rgba(21, 35, 57, 0.08);
+      filter: blur(10px);
+      z-index: -1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 24px;
+      color: var(--tea-dark);
+      font-family: var(--font-main);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: var(--tea);
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 8.4em;
+      margin-bottom: 24px;
+      font-size: clamp(3.4rem, 9vw, 8.4rem);
+      line-height: 0.92;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      max-width: 620px;
+      color: rgba(30, 33, 29, 0.76);
+      font-size: clamp(1.02rem, 2vw, 1.18rem);
+      line-height: 2;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 34px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 48px;
+      max-width: 560px;
+      font-family: var(--font-main);
+    }
+
+    .stat {
+      padding: 18px 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .stat strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 1.12rem;
+      color: var(--seal);
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 620px;
+    }
+
+    .photo-stack {
+      position: absolute;
+      inset: 0;
+    }
+
+    .main-photo,
+    .side-photo {
+      position: absolute;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.56);
+      border-radius: var(--radius);
+      background: #ddd;
+      box-shadow: var(--shadow);
+    }
+
+    .main-photo {
+      inset: 4% 8% 8% 16%;
+    }
+
+    .side-photo {
+      left: 0;
+      bottom: 4%;
+      width: 42%;
+      aspect-ratio: 0.82;
+      box-shadow: 0 18px 44px rgba(25, 23, 18, 0.2);
+    }
+
+    .main-photo img,
+    .side-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .seal-note {
+      position: absolute;
+      right: 1%;
+      top: 14%;
+      display: grid;
+      width: 112px;
+      height: 112px;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff9ee;
+      background: var(--seal);
+      box-shadow: 0 18px 38px rgba(180, 43, 37, 0.24);
+      font-size: 1.2rem;
+      line-height: 1.35;
+      text-align: center;
+      transform: rotate(6deg);
+    }
+
+    section {
+      padding: 92px clamp(20px, 5vw, 72px);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 34px;
+    }
+
+    .section-kicker {
+      margin-bottom: 12px;
+      color: var(--seal);
+      font-family: var(--font-main);
+      font-size: 0.86rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin-bottom: 0;
+      font-size: clamp(2.1rem, 4.5vw, 4.6rem);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      max-width: 440px;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-family: var(--font-main);
+      line-height: 1.9;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .product-card {
+      overflow: hidden;
+      border: 1px solid rgba(30, 33, 29, 0.1);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.42);
+      box-shadow: 0 18px 40px rgba(25, 23, 18, 0.08);
+    }
+
+    .product-card figure {
+      margin: 0;
+      aspect-ratio: 1;
+      overflow: hidden;
+      background: #dfd4c2;
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 420ms ease;
+    }
+
+    .product-card:hover img {
+      transform: scale(1.04);
+    }
+
+    .product-body {
+      padding: 22px;
+    }
+
+    .product-body h3 {
+      margin-bottom: 10px;
+      font-size: 1.35rem;
+    }
+
+    .product-body p {
+      color: var(--muted);
+      font-family: var(--font-main);
+      line-height: 1.8;
+      min-height: 64px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-family: var(--font-main);
+      color: var(--tea-dark);
+      font-weight: 700;
+    }
+
+    .story {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1.1fr);
+      gap: clamp(26px, 5vw, 70px);
+      align-items: center;
+      background:
+        linear-gradient(100deg, rgba(21, 35, 57, 0.95), rgba(30, 34, 37, 0.88)),
+        url("IMG_20260506_042345_705.jpg") center/cover no-repeat;
+      color: #fbf8f1;
+    }
+
+    .story p,
+    .story li {
+      color: rgba(251, 248, 241, 0.76);
+      font-family: var(--font-main);
+      line-height: 1.95;
+    }
+
+    .story-photo {
+      overflow: hidden;
+      border-radius: var(--radius);
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.25);
+    }
+
+    .story-photo img {
+      width: 100%;
+      height: min(62vw, 680px);
+      object-fit: cover;
+    }
+
+    .feature-list {
+      display: grid;
+      gap: 14px;
+      margin: 30px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .feature-list li {
+      padding-left: 28px;
+      position: relative;
+    }
+
+    .feature-list li::before {
+      content: "";
+      position: absolute;
+      top: 0.9em;
+      left: 0;
+      width: 12px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .gallery {
+      background: var(--paper-soft);
+    }
+
+    .gallery-layout {
+      display: grid;
+      grid-template-columns: minmax(280px, 0.86fr) minmax(0, 1.14fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .gallery-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(28px, 4vw, 44px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #f2eadb;
+    }
+
+    .gallery-copy p {
+      color: var(--muted);
+      font-family: var(--font-main);
+      line-height: 1.9;
+    }
+
+    .gallery-main {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .gallery-main img {
+      width: 100%;
+      height: 100%;
+      min-height: 280px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      box-shadow: 0 16px 40px rgba(25, 23, 18, 0.12);
+    }
+
+    .pricing {
+      background:
+        linear-gradient(180deg, rgba(245, 240, 230, 0.82), rgba(245, 240, 230, 0.96)),
+        url("1778012708904.jpg") center/cover no-repeat;
+    }
+
+    .price-table {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.48);
+      box-shadow: 0 18px 45px rgba(25, 23, 18, 0.08);
+    }
+
+    .price-item {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr auto;
+      gap: 18px;
+      align-items: center;
+      padding: 22px clamp(18px, 3vw, 34px);
+      border-bottom: 1px solid var(--line);
+      font-family: var(--font-main);
+    }
+
+    .price-item:last-child {
+      border-bottom: 0;
+    }
+
+    .price-name {
+      font-family: var(--font-main);
+      font-size: 1.32rem;
+      font-weight: 700;
+    }
+
+    .price-desc {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .price {
+      color: var(--seal);
+      font-size: 1.2rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 28px;
+      align-items: center;
+      padding-top: 74px;
+      padding-bottom: 74px;
+      color: #fbf8f1;
+      background: var(--ink);
+    }
+
+    .contact h2 {
+      max-width: 760px;
+      margin-bottom: 18px;
+    }
+
+    .contact p {
+      margin-bottom: 0;
+      color: rgba(251, 248, 241, 0.7);
+      font-family: var(--font-main);
+      line-height: 1.9;
+    }
+
+    .contact-card {
+      min-width: 310px;
+      padding: 26px;
+      border: 1px solid rgba(251, 248, 241, 0.16);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.06);
+      font-family: var(--font-main);
+    }
+
+    .contact-card a {
+      display: block;
+      padding: 12px 0;
+      color: #fffaf0;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    footer {
+      padding: 24px clamp(20px, 5vw, 72px);
+      color: rgba(251, 248, 241, 0.56);
+      background: #151714;
+      font-family: var(--font-main);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 980px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero,
+      .story,
+      .gallery-layout,
+      .contact {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 110px;
+      }
+
+      .hero-visual {
+        min-height: 520px;
+      }
+
+      .product-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav {
+        padding: 14px 18px;
+      }
+
+      .nav-cta {
+        min-height: 38px;
+        padding: 0 14px;
+        font-size: 0.84rem;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 96px 18px 52px;
+      }
+
+      h1 {
+        font-size: clamp(3.1rem, 18vw, 4.6rem);
+      }
+
+      .hero-stats,
+      .product-grid,
+      .gallery-main {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        min-height: 430px;
+      }
+
+      .main-photo {
+        inset: 0 0 14% 10%;
+      }
+
+      .side-photo {
+        width: 48%;
+      }
+
+      .seal-note {
+        right: 0;
+        top: 8%;
+        width: 86px;
+        height: 86px;
+        font-size: 0.98rem;
+      }
+
+      section {
+        padding: 64px 18px;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .product-body p {
+        min-height: auto;
+      }
+
+      .price-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .contact-card {
+        min-width: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="nav">
+      <a class="brand" href="#top" aria-label="木火首頁">
+        <span class="brand-mark">木</span>
+        <span>木火香品</span>
+      </a>
+      <nav class="nav-links" aria-label="主選單">
+        <a href="#products">香品系列</a>
+        <a href="#story">香韻特色</a>
+        <a href="#pricing">價格資訊</a>
+      </nav>
+      <a class="nav-cta" href="tel:0976591178">立即詢問</a>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow">沉檀雅韻・手作香品</p>
+          <h1 id="hero-title">木火</h1>
+          <p class="hero-copy">
+            一縷清芬滿室安。嚴選沉香、檀香與臥香系列，以柔和木質香氣安定日常，讓空間在煙霧與餘韻之間慢慢沉靜。
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#products">瀏覽香品</a>
+            <a class="button secondary" href="#pricing">查看價格</a>
+          </div>
+          <div class="hero-stats" aria-label="產品特色">
+            <div class="stat">
+              <strong>沉香</strong>
+              <span>溫潤厚實，適合靜心</span>
+            </div>
+            <div class="stat">
+              <strong>檀香</strong>
+              <span>清雅柔和，日常焚香</span>
+            </div>
+            <div class="stat">
+              <strong>臥香</strong>
+              <span>點燃便利，香韻穩定</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="photo-stack">
+            <figure class="main-photo">
+              <img src="IMG_20260506_042350_074.jpg" alt="" />
+            </figure>
+            <figure class="side-photo">
+              <img src="IMG_20260506_042335_216.jpg" alt="" />
+            </figure>
+            <div class="seal-note">傳承<br />匠心</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="products" aria-labelledby="products-title">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Collection</p>
+            <h2 id="products-title">香品系列</h2>
+          </div>
+          <p>以圖片中的深藍織紋、金線與木質棕色為主調，保留手作香品的溫度，也讓商品呈現更精緻的精品感。</p>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card">
+            <figure>
+              <img src="IMG_20260506_042350_074.jpg" alt="百年沉香罐與環香" />
+            </figure>
+            <div class="product-body">
+              <h3>百年沉香</h3>
+              <p>厚實沉穩的木質香氣，適合書房、茶席與夜間靜心。</p>
+              <div class="price-row">
+                <span>一罐</span>
+                <span>$250</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <figure>
+              <img src="IMG_20260506_042345_705.jpg" alt="蚋港水沉臥香" />
+            </figure>
+            <div class="product-body">
+              <h3>蚋港水沉臥香</h3>
+              <p>管裝臥香便於保存與攜帶，香調乾淨，適合日常焚點。</p>
+              <div class="price-row">
+                <span>一管 / 十管</span>
+                <span>$500 / $3000</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <figure>
+              <img src="IMG_20260506_042335_216.jpg" alt="特級上肖楠香粉" />
+            </figure>
+            <div class="product-body">
+              <h3>特級上肖楠</h3>
+              <p>細緻香粉帶有溫厚木氣，可作香道、供香與空間薰香使用。</p>
+              <div class="price-row">
+                <span>單斤 / 十斤</span>
+                <span>$300 / $2000</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="story" class="story" aria-labelledby="story-title">
+        <div>
+          <p class="section-kicker">Fragrance Note</p>
+          <h2 id="story-title">沉穩、清雅、留有餘韻</h2>
+          <p>
+            木火香品重視天然木香的層次感，不追求刺鼻的濃烈，而是讓香氣在空間裡慢慢舒展。初聞清透，中段溫潤，尾韻帶著沉香與檀香特有的安定感。
+          </p>
+          <ul class="feature-list">
+            <li>適合茶室、佛堂、書房、接待空間與日常居家。</li>
+            <li>香品包含沉香、檀香、臥香、環香與各式香品。</li>
+            <li>以柔霧紙質、深藍金線與朱紅印章建立品牌識別。</li>
+          </ul>
+        </div>
+        <figure class="story-photo">
+          <img src="IMG_20260506_042348_689.jpg" alt="木火香品細節展示" />
+        </figure>
+      </section>
+
+      <section class="gallery" aria-labelledby="gallery-title">
+        <div class="gallery-layout">
+          <div class="gallery-copy">
+            <div>
+              <p class="section-kicker">Texture</p>
+              <h2 id="gallery-title">以品質說話</h2>
+              <p>
+                包裝紙罐、木梳、錦緞布與香粉顆粒構成完整的視覺語彙。網站使用柔白底色降低視覺噪音，讓產品照片保有主角位置。
+              </p>
+            </div>
+            <a class="button primary" href="tel:0960943878">電話訂購</a>
+          </div>
+          <div class="gallery-main">
+            <img src="IMG_20260506_042342_137.jpg" alt="香品包裝展示" />
+            <img src="IMG_20260506_042343_848.jpg" alt="香品細節展示" />
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing" class="pricing" aria-labelledby="pricing-title">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Price</p>
+            <h2 id="pricing-title">價格資訊</h2>
+          </div>
+          <p>價格依目前圖片資訊整理，正式下單前可電話確認現貨、規格與配送方式。</p>
+        </div>
+
+        <div class="price-table">
+          <div class="price-item">
+            <div class="price-name">特級上肖楠</div>
+            <div class="price-desc">香粉，適合香道與空間薰香。</div>
+            <div class="price">單斤 $300｜十斤 $2000</div>
+          </div>
+          <div class="price-item">
+            <div class="price-name">蚋港水沉臥香</div>
+            <div class="price-desc">管裝臥香，木質香氣穩定。</div>
+            <div class="price">一管 $500｜十管 $3000</div>
+          </div>
+          <div class="price-item">
+            <div class="price-name">百年沉香</div>
+            <div class="price-desc">罐裝沉香，溫潤厚實。</div>
+            <div class="price">一罐 $250</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact" aria-labelledby="contact-title">
+        <div>
+          <p class="section-kicker">Contact</p>
+          <h2 id="contact-title">一縷清芬，為空間留下安定的味道。</h2>
+          <p>可來電詢問香品規格、價格與大量訂購。若要延伸成正式品牌官網，也可以再加入購物車、訂單表單與 LINE 連結。</p>
+        </div>
+        <div class="contact-card">
+          <span>訂購專線</span>
+          <a href="tel:0976591178">0976 591 178（呱呱）</a>
+          <a href="tel:0960943878">0960 943 878（魏振）</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © 木火香品｜沉香・檀香・臥香・環香・各式香品
+    </footer>
+  </div>
+</body>
+</html>
